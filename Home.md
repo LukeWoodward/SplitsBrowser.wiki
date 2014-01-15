@@ -1,1 +1,1 @@
-Welcome to the SplitsBrowser wiki!
+SplitsBrowser is a port of [an existing Java Applet](http://splitsbrowser.org.uk/) to HTML5/JavaScript/CSS/SVG.
