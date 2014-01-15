@@ -1,0 +1,161 @@
+This page should hopefully answer questions that people who wish to host SplitsBrowser on their own website may ask.
+
+
+## How do I use SplitsBrowser on my website?
+
+The [splits-graph-template.html template page](https://github.com/LukeWoodward/SplitsBrowser/blob/master/splits-graph-template.html) is a good place to start, as this shows the overall structure of an HTML page used for running SplitsBrowser.
+
+Amongst its contents are the following parts:
+
+##### HTML5 DOCTYPE
+
+    <!DOCTYPE html>
+
+This tells the browser that the page is using HTML5, and the browser should be in standards mode.
+
+
+##### Character set
+    <meta charset="utf-8">
+    
+Change the character set used by SplitsBrowser here.  This character set
+must match the character set used by the event data files.
+    
+##### CSS stylesheet
+
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
+
+This tag must contains the location of the [styles.css](https://github.com/LukeWoodward/SplitsBrowser/blob/master/css/styles.css) file used by
+SplitsBrowser.
+
+##### Page title
+
+    <title>Page title</title>
+     
+The page title.  This can be what you want.
+
+##### Detecting unsupported browsers     
+
+    <script type="text/javascript" src="modernizr-2.7.1-svg.min.js"></script>
+    <script type="text/javascript">
+     if (!Modernizr.svg) {
+       document.location = "unsupported-browser.html";
+     }
+    </script>
+
+This section detects whether the user's browser supports SVG, and if not, redirects the user to another page.  If you wish to use this functionality, you will also need to add the Modernizr script, and have a page to redirect to if the user's browser isn't supported.  The unsupported-browser page can of course be customised as you choose.
+
+##### Loading required third-party libraries
+
+    <script type="text/javascript" src="ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+    <script type="text/javascript" src="d3.min.js"></script>
+    
+These tags load the jQuery and D3 JavaScript libraries.  SplitsBrowser depends on both of these.
+
+jQuery can be fetched from a content distribution network (CDN) such as the Google one used above.  Using a CDN saves having to download a copy of jQuery to your server.
+
+CDNs for D3 are a little harder to find: I think there's one at http://cdnjs.cloudflare.com/ajax/libs/d3/3.3.13/d3.min.js.  If you're not sure about that one, you can always serve up your own copy of D3.
+
+##### Loading the SplitsBrowser JavaScript code and the messages file.    
+
+    <script type="text/javascript" src="splitsbrowser.min.js"></script>
+    <script type="text/javascript" src="lang/messages-en_gb.js"></script>
+ 
+These tags load the minified SplitsBrowser JavaScript source, and an English messages file.  You may use an alternative messages file, if you have one.  Note however that the messages file must be loaded *after* the main SplitsBrower JavaScript file.
+
+You can specify a different character set for the messages, if you wish.  Do this by adding a charset attribute, such as `charset="utf-8"`, to the tag.
+ 
+##### Starting SplitsBrowser
+
+    <script type="text/javascript">
+     SplitsBrowser.loadEvent("url/to/some/event/data");
+    </script>
+ 
+This starts SplitsBrowser and reads the event data from the specified URL.  SplitsBrowser fills the entire browser window.
+
+The URL can point to a static file, or it can invoke some server-side code (written in whatever language you choose) that will fetch the data.  Note that the URL must point to a resource on the same server that the page originated from.  This is to avoid cross-domain issues.
+
+##### `<noscript>` element.
+    
+Finally, there is the `<noscript>` element.  This is used to provide some content to users that have JavaScript disabled in their browser.  The content of this can be customised as you like:
+ 
+     <noscript>
+      <h1>SplitsBrowser &ndash; JavaScript is disabled</h1>
+
+      <p>Your browser is set to disable JavaScript.</p>
+  
+      <p>SplitsBrowser cannot run if JavaScript is not enabled.  Please enable JavaScript in your browser.</p>
+     </noscript>
+     
+     
+## How do I tell SplitsBrowser what format of file is used (CSV or SI)?
+
+You don't.  SplitsBrowser automatically detects which format is being used.
+
+
+## I have a <div> that runs across the top of my page.  Can SplitsBrowser adjust its height so that it uses all of the space in the window below this top bar?
+
+Yes.
+
+If you tell SplitsBrowser about a bar running across the top of the window,
+SplitsBrowser will be able to adjust its height so that it fills the remaining
+space in the window.  To do this, pass a second parameter to
+SplitsBrowser.loadEvent with either the DOM element itself, or a CSS selector
+that will find it.  For example, if your <div> has id "topBar", then either of
+the following should work:
+
+    <script type="text/javascript">
+     SplitsBrowser.loadEvent("url/to/some/event/data", document.getElementById("topBar"));
+    </script>
+
+or
+
+    <script type="text/javascript">
+     SplitsBrowser.loadEvent("url/to/some/event/data", "#topBar");
+    </script>
+
+     
+     
+## Can SplitsBrowser handle GZipped data?
+
+SplitsBrowser cannot GZip-decompress data.  However, browsers can.
+
+If you wish to GZIP-compress the data sent from your server, by all means do so.  However, if you do, your server must also add the following header to the HTML response:
+
+    Content-Encoding: gzip
+
+This header tells the browser that the data has been GZIPped and it should GZIP-decompress the data after it has been received.
+
+
+## What character sets can I use with SplitsBrowser
+
+In short, the character set you use depends on that used by the event data files you wish SplitsBrowser to plot.  This is set in the `<meta charset="...">` element at the top of the page.
+
+The source of SplitsBrowser is written entirely in US-ASCII characters, as are the versions of jQuery and d3, so they need to be loaded using any character set that includes the US-ASCII range.  If you choose to use an encoding that is not UTF-8 or ISO-8859-*, specify a `charset="UTF-8"` attribute
+in the various `<script>` elements, for example:
+
+    <meta charset="utf-16">
+    ...
+    <script type="text/javascript" charset="utf-8" src="splitsbrowser.min.js"></script>
+    ...
+
+Personally, I would recommend using UTF-8 throughout.  That way, SplitsBrowser v3 would work wherever it was used and without the encoding needing to be changed for anyone.  However, it seems to me that the event data files are not always in UTF-8, which complicates things.
+
+
+## I'd like to translate SplitsBrowser to another language.  How?
+
+Firstly, thanks!
+
+User-viewable messages used by SplitsBrowser are in the `lang/` subfolder. Copy the existing messages-en_gb.js file, translate the strings to another language, and use the resulting file in place of messages-en_gb.js.
+
+This messages file does not contain every possible user-visible string.  Some of the more obscure and unlikely errors that may be generated by invalid data files have been left in English.  I don't want to impose on translators the burden of translating obscure messages that will rarely if ever be shown to a user.
+
+However, if you have seen SplitsBrowser show one of these messages more than once, and you feel it should be internationalised, please let me know.
+
+Please use the UTF-8 character set for the messages files.
+
+
+## Why aren't accented characters in people's names appearing correctly?
+
+Chances are you aren't using the right character set for your data file.
+
+If the data is in ISO-8859-1 but your page uses UTF-8, the faulty characters will appear as question-marks inside black diamonds,  .  If the data is in UTF-8 but your page uses ISO-8859-1, an accented character such as `é` will be replaced by a sequence of two or more accented characters and/or symbols such as `Ã©`.
