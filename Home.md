@@ -1,3 +1,3 @@
-SplitsBrowser is a port of [an existing Java Applet](http://splitsbrowser.org.uk/) to HTML5/JavaScript/CSS/SVG.
+SplitsBrowser is a port of [an existing Java applet](http://splitsbrowser.org.uk/) to HTML5/JavaScript/CSS/SVG.
 
 * [FAQ for administrators](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators)
