@@ -18,7 +18,7 @@ This tells the browser that the page is using HTML5, and the browser should be i
 
     <meta charset="utf-8">
     
-Change the character set used by SplitsBrowser here.  This character set must match the character set used by the event data files.
+The character set specified here must match the character set used by the rest of the HTML page and the event data file it loads.
     
 ##### CSS stylesheet
 
