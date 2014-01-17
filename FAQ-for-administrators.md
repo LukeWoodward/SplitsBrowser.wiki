@@ -34,7 +34,7 @@ The page title.  This can be what you want.
 
 ##### Detecting unsupported browsers     
 
-    <script type="text/javascript" src="modernizr-2.7.1-svg.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="modernizr-2.7.1-svg.min.js"></script>
     <script type="text/javascript">
      if (!Modernizr.svg) {
        document.location = "unsupported-browser.html";
@@ -45,8 +45,8 @@ This section detects whether the user's browser supports SVG, and if not, redire
 
 ##### Loading required third-party libraries
 
-    <script type="text/javascript" src="ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
-    <script type="text/javascript" src="d3.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="d3.min.js"></script>
     
 These tags load the jQuery and D3 JavaScript libraries.  SplitsBrowser depends on both of these.
 
@@ -60,8 +60,8 @@ See also [this section of the D3 wiki](https://github.com/mbostock/d3/wiki#insta
 
 ##### Loading the SplitsBrowser JavaScript code and the messages file.    
 
-    <script type="text/javascript" src="splitsbrowser.min.js"></script>
-    <script type="text/javascript" src="lang/messages-en_gb.js"></script>
+    <script type="text/javascript" charset="utf-8" src="splitsbrowser.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="lang/messages-en_gb.js"></script>
  
 These tags load the minified SplitsBrowser JavaScript source, and an English messages file.  You may use an alternative messages file, if you have one.  Note however that the messages file must be loaded *after* the main SplitsBrower JavaScript file.
  
@@ -116,7 +116,7 @@ or
     </script>
 
      
-### Can SplitsBrowser handle gzi[ped data?
+### Can SplitsBrowser handle gzipped data?
 
 SplitsBrowser cannot gzip-decompress data.  However, browsers can.
 
@@ -131,15 +131,9 @@ This header tells the browser that the data has been gzipped and it should gzip-
 
 In short, the character set you use depends on that used by the event data files you wish SplitsBrowser to plot.  This is set in the `<meta charset="...">` element at the top of the page.
 
-The source of SplitsBrowser is written entirely in US-ASCII characters, as are the versions of jQuery and D3 used, so they need to be loaded using any character set that includes the US-ASCII range.  If you choose to use an encoding that is not UTF-8 or ISO-8859-*, specify a `charset="UTF-8"` attribute
-in the various `<script>` elements, for example:
+The source of SplitsBrowser is written in UTF-8 (in fact, it's entirely in US-ASCII characters), as are the versions of jQuery and D3 used.  The `charset="UTF-8"` attribute in the various `<script>` elements ensures that these libraries are always loaded using UTF-8 rather than what encoding you choose for your HTML page.
 
-    <meta charset="utf-16">
-    ...
-    <script type="text/javascript" charset="utf-8" src="splitsbrowser.min.js"></script>
-    ...
-
-Personally, I would recommend using UTF-8 throughout.  That way, SplitsBrowser v3 would work wherever it was used and without the encoding needing to be changed for anyone.  However, it seems to me that the event data files are not always in UTF-8, which complicates things.
+Personally, Id like to see UTF-8 used throughout.  That way, there wouldn't be any need to faff around with encodings like this.  However, it seems to me that the event data files are not always in UTF-8, which complicates things.
 
 
 ### I'd like to translate SplitsBrowser to another language.  How?
