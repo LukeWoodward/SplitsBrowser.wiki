@@ -18,7 +18,7 @@ This tells the browser that the page is using HTML5, and the browser should be i
 
     <meta charset="utf-8">
     
-The character set specified here must match the character set used by the rest of the HTML page and the event data file it loads.
+This tells the browser which character set the HTML page is in.
     
 ##### CSS stylesheet
 
@@ -63,7 +63,7 @@ See also [this section of the D3 wiki](https://github.com/mbostock/d3/wiki#insta
     <script type="text/javascript" charset="utf-8" src="splitsbrowser.min.js"></script>
     <script type="text/javascript" charset="utf-8" src="lang/messages-en_gb.js"></script>
  
-These tags load the minified SplitsBrowser JavaScript source, and an English messages file.  You may use an alternative messages file, if you have one.  Note however that the messages file must be loaded *after* the main SplitsBrower JavaScript file.
+These tags load the minified SplitsBrowser JavaScript source, and an English messages file.  You may use an alternative messages file, if you have one.  Note however that the messages file must be loaded *after* the main SplitsBrowser JavaScript file.
  
 ##### Starting SplitsBrowser
 
@@ -88,7 +88,7 @@ Finally, there is the `<noscript>` element.  This is used to provide some conten
      </noscript>
      
      
-### How do I tell SplitsBrowser what format of file is used (CSV or SI)?
+### How do I tell SplitsBrowser what format of file is used (e.g. CSV or SI)?
 
 You don't.  SplitsBrowser automatically detects which format is being used.
 
@@ -129,11 +129,15 @@ This header tells the browser that the data has been gzipped and it should gzip-
 
 ### What character sets can I use with SplitsBrowser?
 
-In short, the character set you use depends on that used by the event data files you wish SplitsBrowser to plot.  This is set in the `<meta charset="...">` element at the top of the page.
+In short, you can use any character set you choose, as long as you are careful.
 
-The source of SplitsBrowser is written in UTF-8 (in fact, it's entirely in US-ASCII characters), as are the versions of jQuery and D3 used.  The `charset="UTF-8"` attribute in the various `<script>` elements ensures that these libraries are always loaded using UTF-8 rather than what encoding you choose for your HTML page.
+The character set in the `<meta charset="...">` element at the top of the page controls the character set for the page itself.  It also specifies the character set of any event data loaded, if the responses from the server don't specify a character set.  The `charset="UTF-8"` attribute in the various `<script>` elements ensures that these libraries are always loaded using UTF-8 rather than what character set you choose for your HTML page.  The source of SplitsBrowser is written in UTF-8 (in fact, it's entirely in US-ASCII characters), as are the versions of jQuery and D3 used.  
 
-Personally, Id like to see UTF-8 used throughout.  That way, there wouldn't be any need to faff around with encodings like this.  However, it seems to me that the event data files are not always in UTF-8, which complicates things.
+Ideally, the URL used to fetch event data should call server-side code, written in whatever language you choose, rather than by linking directly to a static file.  This server-side code can then set the character set used by the event data by adding a header such as the following to the response:
+
+    Content-Type: text/plain; charset=ISO-8859-1
+
+If the response doesn't specify the character set, it defaults to the character set in the `<meta charset="...">` element at the top.
 
 
 ### I'd like to translate SplitsBrowser to another language.  How?
@@ -153,4 +157,4 @@ Please use the UTF-8 character set for the messages files.
 
 Chances are you aren't using the right character set for your data file.
 
-If the data is in ISO-8859-1 but your page says that it uses UTF-8, the faulty characters will appear as question-marks inside black diamonds.  If the data is in UTF-8 but your page says ISO-8859-1, an accented character such as `é` will be replaced by a sequence of two or more accented characters and/or symbols such as `Ã©`.
+If the data is in ISO-8859-1 but your page says that it uses UTF-8, the faulty characters will appear as question-marks inside black diamonds.  If the data is in UTF-8 but your page says ISO-8859-1, an accented character such as `é` will be replaced by a sequence of two or more accented characters and/or symbols such as `Ã©`.  Try adding a `Content-Type` header as mentioned in a previous section.
