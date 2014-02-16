@@ -158,3 +158,11 @@ Please use the UTF-8 character set for the messages files.
 Chances are you aren't using the right character set for your data file.
 
 If the data is in ISO-8859-1 but your page says that it uses UTF-8, the faulty characters will appear as question-marks inside black diamonds.  If the data is in UTF-8 but your page says ISO-8859-1, an accented character such as `é` will be replaced by a sequence of two or more accented characters and/or symbols such as `Ã©`.  Try adding a `Content-Type` header as mentioned in a previous section.
+
+### Why do I get a message saying 'Line *NN* is missing a class for the competitor' in Internet Explorer only?
+
+You are using the wrong character set for your data.
+
+Internet Explorer has been told the data it is reading is in UTF-8, but it seems actually to be in ISO-8859-1, for example.  IE recovers very badly from a single non-ASCII byte in data that is supposedly UTF-8, and this can lead to it swallowing up the next three or four characters.  It may happen that one of these characters is a semicolon that delimits the fields in SI CSV data.  If so, all of the data in one row will be out, and SplitsBrowser will struggle to read it.
+
+There may well be other errors that turn up in Internet Explorer only due to its poor handling of invalid UTF-8.  If you get any errors only in Internet Explorer, the first thing to do is to use another browser to check that you have specified the correct character set.
