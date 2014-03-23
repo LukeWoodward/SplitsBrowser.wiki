@@ -97,7 +97,7 @@ You don't.  SplitsBrowser automatically detects which format is being used.
 
 Yes.
 
-If you tell SplitsBrowser about a bar running across the top of the window, SplitsBrowser will be able to adjust its height so that it fills the remaining space in the window.  To do this, pass a second parameter to SplitsBrowser.loadEvent with either the DOM element itself, or a CSS selector that will find it.  For example, if your top bar looks like
+If you tell SplitsBrowser about a bar running across the top of the window, SplitsBrowser will be able to adjust its height so that it fills the remaining space in the window.  To do this, pass as one of the options to `SplitsBrowser.loadEvent` either the DOM element itself, or a CSS selector that will find it.  For example, if your top bar looks like
 
     <div id="topBar">
       <!-- top-bar content... -->
@@ -106,16 +106,17 @@ If you tell SplitsBrowser about a bar running across the top of the window, Spli
 then either of the following should work:
 
     <script type="text/javascript">
-     SplitsBrowser.loadEvent("url/to/some/event/data", document.getElementById("topBar"));
+     SplitsBrowser.loadEvent("url/to/some/event/data", {topBar: document.getElementById("topBar")});
     </script>
 
 or
 
     <script type="text/javascript">
-     SplitsBrowser.loadEvent("url/to/some/event/data", "#topBar");
+     SplitsBrowser.loadEvent("url/to/some/event/data", {topBar: "#topBar"});
     </script>
 
-     
+*Note:* The 'old' way of doing this, by putting the top bar as the second parameter to `loadEvent`, is still supported, but is deprecated.  Please use the above format, as it allows for further options to be introduced into SplitsBrowser in the future.
+
 ### Can SplitsBrowser handle gzipped data?
 
 SplitsBrowser cannot gzip-decompress data.  However, browsers can.
@@ -166,3 +167,23 @@ You are using the wrong character set for your data.
 Internet Explorer has been told the data it is reading is in UTF-8, but it seems actually to be in ISO-8859-1, for example.  IE recovers very badly from a single non-ASCII byte in data that is supposedly UTF-8, and this can lead to it swallowing up the next three or four characters.  It may happen that one of these characters is a semicolon that delimits the fields in SI CSV data.  If so, all of the data in one row will be out, and SplitsBrowser will struggle to read it.
 
 There may well be other errors that turn up in Internet Explorer only due to its poor handling of invalid UTF-8.  If you get any errors only in Internet Explorer, the first thing to do is to use another browser to check that you have specified the correct character set.
+
+### Is it possible for SplitsBrowser to detect what language the user's browser is and use the correct language file?
+
+Strictly speaking, no.  The most reliable way to detect the language of the user's browser is by using the HTTP `Accept-Language` header.  This is unavailable to JavaScript, so SplitsBrowser cannot get at it.
+
+It's better to detect the language server-side, see if the detected language is one of those supported, and then write a `<script>` element with the correct messages file URL into the HTML page sent to the browser.
+
+### I'd like SplitsBrowser to show a country flag depending on the currently-selected language.  How do I do that?
+
+You can ask SplitsBrowser to draw a country flag in the top bar by adding the `flagImageURL` option to the call to `SplitsBrowser.loadEvent`, for example:
+
+    <script type="text/javascript">
+     SplitsBrowser.loadEvent("url/to/some/event/data", {flagImageURL: "url/to/some/image.png"});
+    </script>
+
+This is optional; if you don't wish to show a country flag, simply omit the `flagImageURL` option.
+
+You can additionally specify `flagImageWidth` and `flagImageHeight` options, which specify the width and height of the image.
+
+A flag with a height of about 20 pixels looks best.
