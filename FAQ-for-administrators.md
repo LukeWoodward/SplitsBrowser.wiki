@@ -187,3 +187,21 @@ This is optional; if you don't wish to show a country flag, simply omit the `fla
 You can additionally specify `flagImageWidth` and `flagImageHeight` options, which specify the width and height of the image.
 
 A flag with a height of about 20 pixels looks best.
+
+
+### What event data formats are supported by SplitsBrowser?
+
+SplitsBrowser supports the following data formats:
+
+* 'SplitsBrowser' CSV format, with the addition that start times can include seconds,
+* SportIdent CSV format, with fields separated by semicolon, comma, tab or backslash, and with either 44 or 46 columns before the control data begins,
+* Some HTML file formats:
+ * OE2003 (preformatted HTML),
+ * OEvent (tabular, with all result data in one table),
+ * OE2010 (3 tables per class, intermixed A and B class variations *not* supported, however)
+* A couple of 'alternative' CSV file formats, that I don't know where they come from:
+ * 'Triple-column' format, identified by there being three columns per control (Control, Time, Points),
+ * 'Nameless' format, superficially like SI CSV but with no competitor names and 60 columns before the control data.  First cell on first row contains `OE0014`.
+* IOF XML format v2.0.3 (status must be `complete`, not `snapshot` or `delta`).
+
+Support for some of these may be a little sketchy.  If you have a file that you believe is of a format on this list, but SplitsBrowser doesn't appear to support it, please let me know.
