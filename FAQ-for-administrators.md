@@ -205,3 +205,28 @@ SplitsBrowser supports the following data formats:
 * IOF XML format v2.0.3 (status must be `complete`, not `snapshot` or `delta`).
 
 Support for some of these may be a little sketchy.  If you have a file that you believe is of a format on this list, but SplitsBrowser doesn't appear to support it, please let me know.
+
+### I'd like to use SplitsBrowser 'offline', e.g. by allowing people to download a ZIP file including the data, which the users can then open on their computer.  How do I do this?
+
+Firstly, the call to `SplitsBrowser.loadEvent('...')` doesn't always work viewing an HTML page stored on your computer rather than retrieved from a website (i.e. when using the `file:` protocol).  Firefox supports this behaviour, but Internet Explorer and Chrome do not.
+
+Instead, put the data into a JavaScript string literal, and pass that the `SplitsBrowser.readEvent()`.  For example:
+
+```
+ <script type="text/javascript">
+  var data = 'One control, 1\n' +
+             'First,runner,ABC,10:00,01:48,07:38\n' +
+             'Second,runner,DEF,10:30,03:27,06:52\n' +
+             'Third,runner,GHI,11:00,04:41,07:55\n';
+ 
+  SplitsBrowser.readEvent(data);
+ </script>
+```
+
+You can pass to `SplitsBrowser.readEvent` any of the options to `SplitsBrowser.loadEvent` mentioned above.
+
+Don't forget the newlines `\n` at the end of each line.  Also, take care when the data contains quote characters `'` or backslashes `\`.
+
+Internet Explorer disables JavaScript on local files, but if you click 'Allow blocked content' at the bottom, IE should relent and reload the page.
+
+Along with the HTML page you generate, it's up to you whether you include the CSS stylesheet, the Modernizr, jQuery and/or D3 scripts, the language file and the unsupported-browser page in the ZIP or link to them externally.  Of course, if you wish the users to be able to view the data completely offline, i.e. without an Internet connection, you will need to include all of these files within the ZIP file.
