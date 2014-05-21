@@ -12,7 +12,6 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#id-like-splitsbrowser-to-show-a-country-flag-depending-on-the-currently-selected-language--how-do-i-do-that">I'd like SplitsBrowser to show a country flag depending on the currently-selected language. How do I do that?</a>
 * <a href="#what-event-data-formats-are-supported-by-splitsbrowser">What event data formats are supported by SplitsBrowser?</a>
 * <a href="#id-like-to-use-splitsbrowser-offline-eg-by-allowing-people-to-download-a-zip-file-including-the-data-which-the-users-can-then-open-on-their-computer--how-do-i-do-this">I'd like to use SplitsBrowser 'offline', e.g. by allowing people to download a ZIP file including the data, which the users can then open on their computer. How do I do this?</a>
-* <a href="#why-does-my-data-look-strange-in-splitsbrowser">Why does my data look strange in SplitsBrowser?</a>
 * <a href="#why-does-my-events-data-look-strange-in-splitsbrowser">Why does my event's data look strange in SplitsBrowser?</a>
 * <a href="#what-is-original-data-and-why-does-splitsbrowser-give-me-the-option-to-show-it">What is 'original data' and why does SplitsBrowser give me the option to show it?</a>
 * <a href="#why-does--appear-beside-a-competitors-name-on-the-right-of-the-graph">Why does '???' appear beside a competitor's name on the right of the graph?</a>
