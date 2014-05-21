@@ -1,5 +1,19 @@
 This page should hopefully answer questions that people who wish to host SplitsBrowser on their own website may ask.
 
+* <a href="#how-do-i-use-splitsbrowser-on-my-website">How do I use SplitsBrowser on my website?</a>
+* <a href="#how-do-i-tell-splitsbrowser-what-format-of-file-is-used-eg-csv-or-si">How do I tell SplitsBrowser what format of file is used (e.g. CSV or SI)?</a>
+* <a href="#i-have-a-div-that-runs-across-the-top-of-my-page--can-splitsbrowser-adjust-its-height-so-that-it-uses-all-of-the-space-in-the-window-below-this-top-bar">I have a `<div>` that runs across the top of my page.  Can SplitsBrowser adjust its height so that it uses all of the space in the window below this top bar?</a>
+* <a href="#can-splitsbrowser-handle-gzipped-data">Can SplitsBrowser handle gzipped data?</a>
+* <a href="#what-character-sets-can-i-use-with-splitsbrowser">What character sets can I use with SplitsBrowser?</a>
+* <a href="#id-like-to-translate-splitsbrowser-to-another-language--how">I'd like to translate SplitsBrowser to another language. How?</a>
+* <a href="#why-arent-accented-characters-in-peoples-names-appearing-correctly">Why aren't accented characters in people's names appearing correctly?</a>
+* <a href="#why-do-i-get-a-message-saying-line-nn-is-missing-a-class-for-the-competitor-in-internet-explorer-only">Why do I get a message saying 'Line NN is missing a class for the competitor' in Internet Explorer only?</a>
+* <a href="#is-it-possible-for-splitsbrowser-to-detect-what-language-the-users-browser-is-in-and-use-the-correct-language-file">Is it possible for SplitsBrowser to detect what language the user's browser is and use the correct language file?</a>
+* <a href="#id-like-splitsbrowser-to-show-a-country-flag-depending-on-the-currently-selected-language--how-do-i-do-that">I'd like SplitsBrowser to show a country flag depending on the currently-selected language. How do I do that?</a>
+* <a href="#what-event-data-formats-are-supported-by-splitsbrowser">What event data formats are supported by SplitsBrowser?</a>
+* <a href="#id-like-to-use-splitsbrowser-offline-eg-by-allowing-people-to-download-a-zip-file-including-the-data-which-the-users-can-then-open-on-their-computer--how-do-i-do-this">I'd like to use SplitsBrowser 'offline', e.g. by allowing people to download a ZIP file including the data, which the users can then open on their computer. How do I do this?</a>
+
+
 
 ### How do I use SplitsBrowser on my website?
 
@@ -168,7 +182,7 @@ Internet Explorer has been told the data it is reading is in UTF-8, but it seems
 
 There may well be other errors that turn up in Internet Explorer only due to its poor handling of invalid UTF-8.  If you get any errors only in Internet Explorer, the first thing to do is to use another browser to check that you have specified the correct character set.
 
-### Is it possible for SplitsBrowser to detect what language the user's browser is and use the correct language file?
+### Is it possible for SplitsBrowser to detect what language the user's browser is in and use the correct language file?
 
 Strictly speaking, no.  The most reliable way to detect the language of the user's browser is by using the HTTP `Accept-Language` header.  This is unavailable to JavaScript, so SplitsBrowser cannot get at it.
 
