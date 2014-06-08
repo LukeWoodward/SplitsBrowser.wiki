@@ -248,4 +248,4 @@ Along with the HTML page you generate, it's up to you whether you include the CS
 
 You'll need to update the main 'minified' JavaScript file `splitsbrowser.min.js`, the CSS stylesheet `styles.css` found under the `css` folder, and any language files used. 
 
-If you use any language files other than English, check issue #20 to see if there are any translations that still need to be done for those languages.  
+If you use any language files other than English, check [issue #20](https://github.com/LukeWoodward/SplitsBrowser/issues/20) to see if there are any translations that still need to be done for those languages.  
