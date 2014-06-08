@@ -12,6 +12,7 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#id-like-splitsbrowser-to-show-a-country-flag-depending-on-the-currently-selected-language--how-do-i-do-that">I'd like SplitsBrowser to show a country flag depending on the currently-selected language. How do I do that?</a>
 * <a href="#what-event-data-formats-are-supported-by-splitsbrowser">What event data formats are supported by SplitsBrowser?</a>
 * <a href="#id-like-to-use-splitsbrowser-offline-eg-by-allowing-people-to-download-a-zip-file-including-the-data-which-the-users-can-then-open-on-their-computer--how-do-i-do-this">I'd like to use SplitsBrowser 'offline', e.g. by allowing people to download a ZIP file including the data, which the users can then open on their computer. How do I do this?</a>
+* <a href="#i-run-a-copy-of-splitsbrowser-on-my-website--id-like-to-upgrade-to-the-latest-version--how-do-i-do-this">I run a copy of SplitsBrowser on my website.  I'd like to upgrade to the latest version.  How do I do this?</a>
 
 ### How do I use SplitsBrowser on my website?
 
