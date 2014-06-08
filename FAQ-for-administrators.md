@@ -243,3 +243,9 @@ Internet Explorer disables JavaScript on local files, but if you click 'Allow bl
 
 Along with the HTML page you generate, it's up to you whether you include the CSS stylesheet, the Modernizr, jQuery and/or D3 scripts, the language file and the unsupported-browser page in the ZIP or link to them externally.  Of course, if you wish the users to be able to view the data completely offline, i.e. without an Internet connection, you will need to include all of these files within the ZIP file.
 
+
+### I run a copy of SplitsBrowser on my website.  I'd like to upgrade to the latest version.  How do I do this?
+
+You'll need to update the main 'minified' JavaScript file `splitsbrowser.min.js`, the CSS stylesheet `styles.css` found under the `css` folder, and any language files used. 
+
+If you use any language files other than English, check issue #20 to see if there are any translations that still need to be done for those languages.  
