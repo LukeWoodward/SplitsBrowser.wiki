@@ -206,15 +206,13 @@ A flag with a height of about 20 pixels looks best.
 SplitsBrowser supports the following data formats:
 
 * 'SplitsBrowser' CSV format, with the addition that start times can include seconds,
-* SportIdent CSV format, with fields separated by semicolon, comma, tab or backslash, and with either 44 or 46 columns before the control data begins,
+* SportIdent CSV format, with fields separated by semicolon, comma, tab or backslash, with 44, 46 or 60 columns before the control data begins,
 * Some HTML file formats:
  * OE2003 (preformatted HTML),
  * OEvent (tabular, with all result data in one table),
  * OE2010 (3 tables per class, intermixed A and B class variations *not* supported, however)
-* A couple of 'alternative' CSV file formats, that I don't know where they come from:
- * 'Triple-column' format, identified by there being three columns per control (Control, Time, Points),
- * 'Nameless' format, superficially like SI CSV but with no competitor names and 60 columns before the control data.  First cell on first row contains `OE0014`.
-* IOF XML format v2.0.3 (status must be `complete`, not `snapshot` or `delta`).
+* A 'Triple-column' CSV format, identified by there being three columns per control (Control, Time, Points),
+* IOF XML format v2.0.3 or v3.0 (`complete` status only).
 
 Support for some of these may be a little sketchy.  If you have a file that you believe is of a format on this list, but SplitsBrowser doesn't appear to support it, please let me know.
 
@@ -222,7 +220,7 @@ Support for some of these may be a little sketchy.  If you have a file that you 
 
 Firstly, the call to `SplitsBrowser.loadEvent('...')` doesn't always work viewing an HTML page stored on your computer rather than retrieved from a website (i.e. when using the `file:` protocol).  Firefox supports this behaviour, but Internet Explorer and Chrome do not.
 
-Instead, put the data into a JavaScript string literal, and pass that the `SplitsBrowser.readEvent()`.  For example:
+Instead, put the data into a JavaScript string and pass that the `SplitsBrowser.readEvent()`.  For example:
 
 ```
  <script type="text/javascript">
