@@ -16,7 +16,9 @@ This page should hopefully answer questions that people who wish to host SplitsB
 
 ### How do I use SplitsBrowser on my website?
 
-The [splits-graph-template.html template page](https://github.com/LukeWoodward/SplitsBrowser/blob/master/splits-graph-template.html) is a good place to start, as this shows the overall structure of an HTML page used for running SplitsBrowser.
+**First things first**, please use the [file load test page](http://www.lack-of.org.uk/dev/splitsbrowser/splitsbrowser-file-load-test.html) to ensure that SplitsBrowser can read your results files.  Doing so may save you from frustration if you only find out SplitsBrowser can't read your files after you've been to the effort of setting it up on your website.  [This question](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators#what-event-data-formats-are-supported-by-splitsbrowser) lists what data formats SplitsBrowser supports.
+
+If that's all working, then the [splits-graph-template.html template page](https://github.com/LukeWoodward/SplitsBrowser/blob/master/splits-graph-template.html) is a good place to continue with, as this shows the overall structure of an HTML page used for running SplitsBrowser.
 
 Amongst its contents are the following parts:
 
