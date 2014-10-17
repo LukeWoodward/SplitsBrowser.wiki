@@ -18,7 +18,9 @@ This page should hopefully answer questions that people who wish to host SplitsB
 
 **First things first**, please use the [file load test page](http://www.lack-of.org.uk/dev/splitsbrowser/splitsbrowser-file-load-test.html) to ensure that SplitsBrowser can read your results files.  Doing so may save you from frustration if you only find out SplitsBrowser can't read your files after you've been to the effort of setting it up on your website.  [This question](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators#what-event-data-formats-are-supported-by-splitsbrowser) lists what data formats SplitsBrowser supports.
 
-If that's all working, then the [splits-graph-template.html template page](https://github.com/LukeWoodward/SplitsBrowser/blob/master/splits-graph-template.html) is a good place to continue with, as this shows the overall structure of an HTML page used for running SplitsBrowser.
+If your results data doesn't work on the test page, [get in contact with me](mailto:luke.woodward@talk21.com) and I'll see what I can do to help.
+
+If your results data does seem to be working on the file load test page, then you're ready to start setting up SplitsBrowser on your website.  The [splits-graph-template.html template page](https://github.com/LukeWoodward/SplitsBrowser/blob/master/splits-graph-template.html) is a good place to start with, as this shows the overall structure of an HTML page used for running SplitsBrowser.
 
 Amongst its contents are the following parts:
 
@@ -56,7 +58,7 @@ The page title.  This can be what you want.
      }
     </script>
 
-This section detects whether the user's browser supports SVG, and if not, redirects the user to another page.  If you wish to use this functionality, you will also need to add the [Modernizr script](https://github.com/LukeWoodward/SplitsBrowser/blob/master/modernizr-2.7.1-svg.min.js), and have a page to redirect to if the user's browser isn't supported.  The unsupported-browser page can of course be customised as you choose.
+This section detects whether the user's browser supports SVG, and if not, redirects the user to another page.  SplitsBrowser only works with browsers that support SVG.  If you wish to use this functionality, you will also need to add the [Modernizr script](https://github.com/LukeWoodward/SplitsBrowser/blob/master/modernizr-2.7.1-svg.min.js), and have a page to redirect to if the user's browser isn't supported.  The unsupported-browser page can of course be customised as you choose.
 
 ##### Loading required third-party libraries
 
