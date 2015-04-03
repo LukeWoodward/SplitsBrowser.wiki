@@ -1,4 +1,4 @@
-# SplitsBrowser file format documentation:
+# SplitsBrowser file format documentation
 
 The notes below describe the various formats of results data that SplitsBrowser
 understands.  Files of some of these formats are created by software packages:
@@ -35,6 +35,8 @@ example, competitors in the classes M21S, W21L and M18L may all run on course
 Some formats don't support multiple course-classes per course, in which case
 they will always have one course-class per course.
 
+In all formats other than IOF XML v3.0, all times should be specified as `MM:SS` or `H:MM:SS`.
+
 # CSV
 
 The CSV format is a simple format intended to make it easy to put together a
@@ -49,7 +51,7 @@ number of controls.  A competitor line should contain the following values in th
 * family name of the competitor,
 * the club the competitor is competing for,
 * start time, in either `HH:MM` or `HH:MM:SS` format.
-* split times, in `MM:SS` format.
+* split times.
 
 There should be one split time for each control on the course, plus an
 additional one for the finish split.  A time of `00:00` indicates that the
@@ -150,8 +152,6 @@ Control 1 cum. time | Time          | 46        | 48        | 62
 All numbers must be whole numbers, apart from the course distance, which
 may use `.` or `,` as the decimal separator.
 
-All times should be specified as `MM:SS` or `H:MM:SS`.
-
 Footnotes:
 
 [1]: This column typically contains the competitor's 'chip' number.  Used in
@@ -208,8 +208,196 @@ Control 3 cum. time | Time          | 46
 
 Footnote:
 
-[1] Some files of this format list multiple comma-separated names if a group of
+[1]: Some files of this format list multiple comma-separated names if a group of
 competitors competed together.  The list of competitors is assumed to be followed
 by an empty (or whitespace-only) cell, and this cell is considered to be cell 5.
 
 This format only supports one course-class per course.
+
+
+# IOF XML v2.0.3 and v3.0
+
+These are two data formats for orienteering data that have been standardised by the [IOF](http://orienteering.org/resources/it/).
+
+SplitsBrowser supports files of either format, provided that the file
+validates against the v2.0.3 DTD or the v3.0 XML Schema as appropriate.
+(SplitsBrowser does not perform any such validation itself.)
+
+Both formats allow the status of the data file to be `complete`, `snapshot` or
+`delta`.  Only `complete` is supported: the other two are for intermediate data
+being passed around while an event is in progress.
+
+This section contains various tables detailing where SplitsBrowser expects to
+find the various data.  The Location column in each table specifies the
+sequence of child element names to follow, starting at the element currently
+being described, with the text contents of the last element containing the
+value.  If the last name begins with an `@` sign, the data is in an attribute
+with the given name instead of in an element.  (This notation should be
+familiar for anyone who knows XPath.)
+
+For example, suppose we are discussing the `PersonResult` element and we have
+the following XML:
+
+     <PersonResult>
+        <Person sex="M">
+            <PersonName>
+                <Given>John</Given>
+                <Family>Smith</Family>
+            </PersonName>
+        </Person>
+    </PersonResult>
+    
+The person's given name would be in `Person/PersonName/Given`, and their gender
+in `Person/@sex`.
+
+## Version 2.0.3
+
+Files must mention the IOF v2.0.3 DTD (`IOFdata.dtd`), for example in a line such
+as 
+
+    <!DOCTYPE ResultList SYSTEM "IOFdata.dtd">
+
+#### `ResultList` element
+
+This should be the root element of the file.  It should contain an
+`<IOFVersion version="2.0.3" />` element and a number of `ClassResult`
+elements.
+
+#### `ClassResult` element
+
+A `ClassResult` element contains a `ClassShortName` element, which contains the
+name of the class, followed by a number of `PersonResult` elements.
+
+The length of the course is read from the first `PersonResult` element
+(see below).  There is presently no support for multiple classes per course
+in IOF XML v2.0.3 files.
+
+#### `PersonResult` element
+
+These elements contain the data for a competitor:
+
+Item               | Expected data      | Location
+------------------ | ------------------ | ------------------------------
+Gender             | M/F                | `Person/@sex`
+Given name         | Text               | `Person/PersonName/Given`
+Family name        | Text               | `Person/PersonName/Family`
+Date of birth      | Date [1]           | `Person/BirthDate/Date`
+Club name          | Text               | `Club/ShortName`
+Start time         | Time               | `Result/StartTime/Clock`
+Time taken         | Time               | `Result/Time`
+Status             | (see below)        | `Result/CompetitorStatus/@value`
+Course length      | Number             | `Result/CourseLength`
+Course length unit | m/km/ft [2]        | `Result/CourseLength/@unit`
+
+The status can be one of `OK`, `MisPunch`, `NotCompeting`, `DidNotStart`,
+`DidNotFinish`, `Disqualified` or `OverTime`.
+
+Footnotes:
+
+[1]: The date should be of the form `yyyy-mm-dd`.  SplitsBrowser uses the year
+     to calculate a competitor's age class.
+
+[2]: Course length unit is optional and defaults to metres if not specified.
+
+
+#### `SplitTime` element
+
+The times taken by the competitor are stored within `SplitTime` elements
+within a `Result` element under `PersonResult`.
+
+Item               | Expected data      | Location
+------------------ | ------------------ | --------------------------
+Control code       | Text               | `ControlCode` \| `Control` [1]
+Cumulative time    | Time               | `Time`
+
+Footnote:
+
+[1]: Either a Control or ControlCode element can be specified.
+
+
+## Version 3.0
+
+Event data of the IOF XML v3.0 format must contain the text
+`http://www.orienteering.org/datastandard/3.0`, typically within an `xmlns`
+namespace attribute on the root `ResultList` element.
+
+#### `ResultList` element
+
+This should be the root element of the file.  It should contain the attribute
+`iofVersion="3.0"` and a number of `ClassResult` elements.
+
+#### `ClassResult` element
+
+A `ClassResult` element contains the results for a single class.  It also
+contains information about the course it is part of.  In particular, it is
+possible to have multiple classes per course if the courses specify the
+same course ID.
+
+Item               | Expected data | Location
+------------------ | ------------- | --------------------------
+Class name         | Text          | `Class/Name`
+Course ID          | Text          | `Class/Course/Id`
+Course name        | Text          | `Class/Course/Name`
+Course length (m)  | Number        | `Class/Course/Length`
+Course climb (m)   | Number        | `Class/Course/Climb`
+
+Course lengths are always in metres; there is no support for lengths in
+kilometres or feet as there is with IOF XML v2.0.3.
+
+#### `PersonResult` element
+
+These elements contain the data for a competitor.
+
+Item               | Expected data      | Location
+------------------ | ------------------ | ------------------------------
+Gender             | M/F                | `Person/@sex`
+Given name         | Text               | `Person/Name/Given`
+Family name        | Text               | `Person/Name/Family`
+Date of birth      | Date [1]           | `Person/BirthDate`
+Club name          | Text               | `Organisation/ShortName`
+Start time         | ISO8601 date [2]   | `Result/StartTime`
+Time taken         | Number             | `Result/Time`
+Status             | (see below)        | `Result/Status`
+
+In contrast to other formats, the time taken is specified as a number of
+seconds.  This may be fractional: it does not have to be a whole number.
+
+The status can be one of `OK`, `MissingPunch`, `NotCompeting`, `DidNotStart`,
+`DidNotFinish`, `Disqualified` or `OverTime`.
+
+Footnotes:
+
+[1]: This should be a date in the form `yyyy-mm-dd`.  SplitsBrowser uses the
+     year in order to calculate age classes.
+
+[2]: The start time will be of the form `yyyy-mm-ddThh:mi` or
+     `yyyy-mm-ddThh:mi:ss`.  It may optionally specify fractional seconds and a
+     UTC offset.  Only the hours, minutes and whole seconds are read; everything else
+     is ignored.
+
+#### `SplitTime` element
+
+The times taken by the competitor are stored within `SplitTime` elements
+within a `Result` element under `PersonResult`.
+
+Item               | Expected data      | Location
+------------------ | ------------------ | --------------------------
+Status             | (see below)        | `@status`
+Control code       | Text               | `ControlCode`
+Cumulative time    | Number             | `Time`
+
+The status can be `Additional`, `Missing` or not specified at all.  If the
+status is `Additional` the split time will be considered to be a time for a
+control not on the competitor's course and will be skipped.  If the status is
+`Missing`, the competitor will have no time recorded for that control, and the
+`Time` element may well be omitted.  Otherwise, the time should be a (possibly
+fractional) number of seconds.
+
+
+# HTML formats
+
+**No documentation will be provided for the HTML formats SplitsBrowser currently
+supports.** 
+
+If you wish to export results data in a format that can be read by
+SplitsBrowser, please use one of the other formats listed above.
