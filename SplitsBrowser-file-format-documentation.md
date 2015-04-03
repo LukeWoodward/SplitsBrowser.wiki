@@ -37,6 +37,14 @@ they will always have one course-class per course.
 
 In all formats other than IOF XML v3.0, all times should be specified as `MM:SS` or `H:MM:SS`.
 
+* [CSV](#csv)
+* [SI CSV](#si-csv)
+* [Triple-column CSV](#triple-column-csv)
+* [IOF XML v2.0.3 and v3.0](#iof-xml-v203-and-v30)
+  * [Version 2.0.3](#version-203)
+  * [Version 3.0](#version-30)
+* [HTML formats](#html-formats)
+
 # CSV
 
 The CSV format is a simple format intended to make it easy to put together a
