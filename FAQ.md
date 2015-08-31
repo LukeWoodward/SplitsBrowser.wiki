@@ -3,7 +3,9 @@ This page contains answers to questions people may have about SplitsBrowser.  Pl
 * <a href="#why-does-my-events-data-look-strange-in-splitsbrowser">Why does my event's data look strange in SplitsBrowser?</a>
 * <a href="#what-is-original-data-and-why-does-splitsbrowser-give-me-the-option-to-show-it">What is 'original data' and why does SplitsBrowser give me the option to show it?</a>
 * <a href="#why-does--appear-beside-a-competitors-name-on-the-right-of-the-graph">Why does '???' appear beside a competitor's name on the right of the graph?</a>
+* <a href="#does-splitsbrowser-support-score-events">Does SplitsBrowser support score events?</a>
 
+For those who wish to host SplitsBrowser on their own website, there is also the [FAQ for administrators](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators).
 
 ### Why does my event's data look strange in SplitsBrowser?
 
@@ -13,7 +15,7 @@ If that doesn't help, read on.
 
 ### What is 'original data' and why does SplitsBrowser give me the option to show it?
 
-Certain oddities in event results data can be caused by odd glitches in electronic punching equipment, or a SI unit's clock being slow.  SplitsBrowser attempts to detect errant times and omit them from the graph in order to make it easier to visualise the rest of the data.  If a competitor has recorded a time of `11:52:54` to control 1 and a cumulative time of `3:48` to control 2 (this has actually happened), then clearly the time to the first control time is incorrect.  Attempting to plot this data leads to this arguably-incorrect split having a massive effect on the graph to the point that it's barely possible to visualise the rest of the data.
+Certain oddities in event results data can be caused by odd glitches in electronic punching equipment, or a SI unit's clock being slow.  SplitsBrowser attempts to detect errant times and omit them from the graph in order to make it easier to visualise the rest of the data.  If a competitor has recorded a time of `11:52:54` to control 1 and a cumulative time of `3:48` to control 2 (this has actually happened), then clearly the time to the first control is incorrect.  Attempting to plot this data leads to this arguably-incorrect split having a massive effect on the graph to the point that it's barely possible to visualise the rest of the data.
 
 If SplitsBrowser has detected any such times, then dotted lines are shown connecting the controls on either side of the 'dubious' time.  The times themselves and affected splits are greyed out on the results table.
 
@@ -31,4 +33,6 @@ The time loss cannot be calculated if the competitor has any dubious times, or i
 
 '???' is also shown for the 'Total time', 'Split time' and 'Behind fastest' statistics for a competitor when the mouse is over a control the competitor has a dubious time at.  It is also shown for the split time away from that control.
 
-For those who wish to host SplitsBrowser on their own website, there is also the [FAQ for administrators](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators).
+### Does SplitsBrowser support score events?
+
+At present, no, there is no support for score events.  It wouldn't be a trivial job to add such support, but I don't wish to start on this if nobody else has any interest in it.  If you are interested, please let me know!
