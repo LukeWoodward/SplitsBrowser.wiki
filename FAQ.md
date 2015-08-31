@@ -35,4 +35,4 @@ The time loss cannot be calculated if the competitor has any dubious times, or i
 
 ### Does SplitsBrowser support score events?
 
-At present, no, there is no support for score events.  It wouldn't be a trivial job to add such support, but I don't wish to start on this if nobody else has any interest in it.  If you are interested, please let me know!
+At present, no, there is no support for score events.  It wouldn't be a trivial job to add such support, but I don't wish to start on this if nobody else has any interest in it.  If you are interested, please let <a href="https://github.com/LukeWoodward">me</a> know!
