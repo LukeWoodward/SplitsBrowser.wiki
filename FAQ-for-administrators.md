@@ -1,7 +1,7 @@
 This page should hopefully answer questions that people who wish to host SplitsBrowser on their own website may ask.
 
 * <a href="#how-do-i-use-splitsbrowser-on-my-website">How do I use SplitsBrowser on my website?</a>
-* <a href="#how-do-i-tell-splitsbrowser-what-format-of-file-is-used-eg-csv-or-si">How do I tell SplitsBrowser what format of file is used (e.g. CSV or SI)?</a>
+* <a href="#how-do-i-tell-splitsbrowser-what-format-of-file-is-used-eg-csv-or-oe">How do I tell SplitsBrowser what format of file is used (e.g. CSV or OE)?</a>
 * <a href="#i-have-a-div-that-runs-across-the-top-of-my-page--can-splitsbrowser-adjust-its-height-so-that-it-uses-all-of-the-space-in-the-window-below-this-top-bar">I have a `<div>` that runs across the top of my page.  Can SplitsBrowser adjust its height so that it uses all of the space in the window below this top bar?</a>
 * <a href="#can-splitsbrowser-handle-gzipped-data">Can SplitsBrowser handle gzipped data?</a>
 * <a href="#what-character-sets-can-i-use-with-splitsbrowser">What character sets can I use with SplitsBrowser?</a>
@@ -105,7 +105,7 @@ Finally, there is the `<noscript>` element.  This is used to provide some conten
      </noscript>
      
      
-### How do I tell SplitsBrowser what format of file is used (e.g. CSV or SI)?
+### How do I tell SplitsBrowser what format of file is used (e.g. CSV or OE)?
 
 You don't.  SplitsBrowser automatically detects which format is being used.
 
@@ -219,7 +219,7 @@ A flag with a height of about 20 pixels looks best.
 SplitsBrowser supports the following data formats:
 
 * 'SplitsBrowser' CSV format, with the addition that start times can include seconds,
-* SportIdent CSV format, with fields separated by semicolon, comma, tab or backslash, with 44, 46 or 60 columns before the control data begins,
+* OE CSV format, with fields separated by semicolon, comma, tab or backslash, with 44, 46 or 60 columns before the control data begins,
 * Some HTML file formats:
  * OE2003 (preformatted HTML),
  * OEvent (tabular, with all result data in one table),
