@@ -62,7 +62,7 @@ This section detects whether the user's browser supports SVG, and if not, redire
 
 ##### Loading required third-party libraries
 
-    <script type="text/javascript" charset="utf-8" src="ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
     <script type="text/javascript" charset="utf-8" src="d3.min.js"></script>
     
 These tags load the jQuery and D3 JavaScript libraries.  SplitsBrowser depends on both of these.
