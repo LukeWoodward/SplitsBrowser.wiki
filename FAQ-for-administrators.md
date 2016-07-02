@@ -69,7 +69,7 @@ These tags load the jQuery and D3 JavaScript libraries.  SplitsBrowser depends o
 
 jQuery can be fetched from a content distribution network (CDN) such as the Google one used above.  Using a CDN saves having to download a copy of jQuery to your server.
 
-For D3, you can use a local copy, as shown above, or you can link to the latest version, using 
+For D3, you can use a local copy, as shown above, or you can link to the latest version of D3 v3, using 
 
     <script src="http://d3js.org/d3.v3.min.js" charset="utf-8"></script>
 
@@ -265,3 +265,16 @@ If you use any language files other than English, check [issue #20](https://gith
 If you are upgrading from a version before 3.3.1 to version 3.3.1 or later, ensure that each of the messages files contains a line `SplitsBrowser.Messages.xx = {` instead of `SplitsBrowser.Messages = {`.
 
 Before you upgrade, you can take a look at the [file load test page](http://www.lack-of.org.uk/dev/splitsbrowser/splitsbrowser-file-load-test.html), which should have the latest version.
+
+### Does SplitsBrowser support D3.js version 4?
+
+Not yet, although [work is in progress](https://github.com/LukeWoodward/SplitsBrowser/issues/47).  For the time being, please continue to use D3.js version 3.
+
+### What options are there to `SplitsBrowser.loadEvent`?
+
+There are only two options supported by `SplitsBrowser.loadEvent`:
+
+* `topBar`: [the element, or element ID, of a top bar to use](#i-have-a-div-that-runs-across-the-top-of-my-page--can-splitsbrowser-adjust-its-height-so-that-it-uses-all-of-the-space-in-the-window-below-this-top-bar).
+* `defaultLanguage`: [the default language to select](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators#is-it-possible-for-splitsbrowser-to-detect-what-language-the-users-browser-is-in).
+
+`SplitsBrowser.readEvent` takes the same two options.
