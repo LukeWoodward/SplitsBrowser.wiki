@@ -155,7 +155,7 @@ Control 1 cum. time | Time          | 46        | 48        | 62
 
 All numbers must be whole numbers, apart from the course distance, which
 may use `.` or `,` as the decimal separator.  Don't use `,` as the
-decimal separator if the elements of each row 
+decimal separator if the elements of each row are delimited by commas.
 
 Footnotes:
 
