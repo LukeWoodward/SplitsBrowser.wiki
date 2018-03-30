@@ -275,6 +275,8 @@ Before you upgrade, you can take a look at the [file load test page](http://www.
 
 Yes.  SplitsBrowser version 3.4.0 or later supports D3.js version 4.  SplitsBrowser version 3.4.0 or later won't work with D3 v3 or older.
 
+SplitsBrowser has also been tested with D3.js version 5.0.0.  D3 version 5 only introduces a few breaking changes, and none of them affect SplitsBrowser.
+
 
 ### What options are there to `SplitsBrowser.loadEvent`?
 
