@@ -14,7 +14,7 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#id-like-to-use-splitsbrowser-offline-eg-by-allowing-people-to-download-a-zip-file-including-the-data-which-the-users-can-then-open-on-their-computer--how-do-i-do-this">I'd like to use SplitsBrowser 'offline', e.g. by allowing people to download a ZIP file including the data, which the users can then open on their computer. How do I do this?</a>
 * <a href="#i-run-a-copy-of-splitsbrowser-on-my-website--id-like-to-upgrade-to-the-latest-version--how-do-i-do-this">I run a copy of SplitsBrowser on my website.  I'd like to upgrade to the latest version.  How do I do this?</a>
 * <a href="#does-splitsbrowser-support-d3js-version-4">Does SplitsBrowser support D3.js version 4?</a>
-* <a href="#what-options-are-there-to-splitsbrowser-loadevent">What options are there to `SplitsBrowser.loadEvent`?</a>
+* <a href="#what-options-are-there-to-splitsbrowserloadevent">What options are there to `SplitsBrowser.loadEvent`?</a>
 
 ### How do I use SplitsBrowser on my website?
 
