@@ -64,8 +64,8 @@ This section detects whether the user's browser supports SVG, and if not, redire
 
 ##### Loading required third-party libraries
 
-    <script type="text/javascript" charset="utf-8" src="ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-    <script type="text/javascript" charset="utf-8" src="d3.v4.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="d3.min.js"></script>
     
 These tags load the jQuery and D3 JavaScript libraries.  SplitsBrowser depends on both of these.
 
@@ -269,13 +269,15 @@ If you are upgrading from a version before 3.3.1 to version 3.3.1 or later, ensu
 
 If you are upgrading from a version before 3.4.0 to version 3.4.0 or later, please also upgrade the jQuery and D3 dependencies. Version 3.4.0 now uses jQuery 3.1.1 and D3 v4, whereas older versions used jQuery 2 and D3 v3.
 
+If you are upgrading from a version before 3.4.4 to version 3.4.4 or later, please also upgrade the jQuery and D3 dependencies. Version 3.4.4 now uses jQuery 3.4.1 and D3 v5.  Please note that you may run into issue #64 if you run SplitsBrowser 3.4.4 or later with jQuery 3.1.1.
+
 Before you upgrade, you can take a look at the [file load test page](http://www.lack-of.org.uk/dev/splitsbrowser/splitsbrowser-file-load-test.html), which should have the latest version.
 
 ### Does SplitsBrowser support D3.js version 4?
 
 Yes.  SplitsBrowser version 3.4.0 or later supports D3.js version 4.  SplitsBrowser version 3.4.0 or later won't work with D3 v3 or older.
 
-SplitsBrowser has also been tested with D3.js version 5.0.0.  D3 version 5 only introduces a few breaking changes, and none of them affect SplitsBrowser.
+SplitsBrowser has also been tested with D3.js version 5.  D3 version 5 only introduces a few breaking changes, and none of them affect SplitsBrowser.
 
 
 ### What options are there to `SplitsBrowser.loadEvent`?
