@@ -64,16 +64,16 @@ This section detects whether the user's browser supports SVG, and if not, redire
 
 ##### Loading required third-party libraries
 
-    <script type="text/javascript" charset="utf-8" src="ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script type="text/javascript" charset="utf-8" src="d3.min.js"></script>
     
 These tags load the jQuery and D3 JavaScript libraries.  SplitsBrowser depends on both of these.
 
 jQuery can be fetched from a content distribution network (CDN) such as the Google one used above.  Using a CDN saves having to download a copy of jQuery to your server.
 
-For D3, you can use a local copy, as shown above, or you can link to the latest version of D3 v4, using 
+For D3, you can use a local copy, as shown above, or you can link to the latest version of D3 v5, using 
 
-    <script src="http://d3js.org/d3.v4.min.js" charset="utf-8"></script>
+    <script src="http://d3js.org/d3.v5.min.js" charset="utf-8"></script>
 
 See also [this section of the D3 wiki](https://github.com/mbostock/d3/wiki#installing).
 
