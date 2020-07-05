@@ -15,6 +15,7 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#i-run-a-copy-of-splitsbrowser-on-my-website--id-like-to-upgrade-to-the-latest-version--how-do-i-do-this">I run a copy of SplitsBrowser on my website.  I'd like to upgrade to the latest version.  How do I do this?</a>
 * <a href="#does-splitsbrowser-support-d3js-version-4">Does SplitsBrowser support D3.js version 4?</a>
 * <a href="#what-options-are-there-to-splitsbrowserloadevent">What options are there to `SplitsBrowser.loadEvent`?</a>
+* <a href="#does-splitsbrowser-support-relay-events">Does SplitsBrowser support relay events?</a>
 
 ### How do I use SplitsBrowser on my website?
 
@@ -288,3 +289,16 @@ There are only two options supported by `SplitsBrowser.loadEvent`:
 * `defaultLanguage`: [the default language to select](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators#is-it-possible-for-splitsbrowser-to-detect-what-language-the-users-browser-is-in).
 
 `SplitsBrowser.readEvent` takes the same two options.
+
+### Does SplitsBrowser support relay events?
+
+As of version 3.5.0, SplitsBrowser will support events containing relay classes.  Within a relay class you will be able to hover over team names to view the names of team members, and also focus on individual legs within the relay or the entire relay.
+
+SplitsBrowser will allow multiple classes with different team sizes, e.g. you can have one class with 3-runner teams and one class with 4-runner teams, in the same file.  You can also have individual classes and team classes in the same file.
+
+There will be some limitation, however:
+* Only the IOF XML v2.0.3 and v3.0 formats support relay teams.
+* Relay teams must have at most two members.
+* Courses can be gaffled (different competitors punch different controls), but the numbers of controls on each leg must be the same across the class.
+* Because courses are expected to be gaffled, control codes are ignored and there is no check for competitors in the same class punching the same controls.  It is also not possible to identify runners who ran the same gaffles.
+* Within a team, competitors other than the last must be recorded as finishing at the same time as the next competitor starts.
