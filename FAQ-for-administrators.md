@@ -13,7 +13,7 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#what-event-data-formats-are-supported-by-splitsbrowser">What event data formats are supported by SplitsBrowser?</a>
 * <a href="#id-like-to-use-splitsbrowser-offline-eg-by-allowing-people-to-download-a-zip-file-including-the-data-which-the-users-can-then-open-on-their-computer--how-do-i-do-this">I'd like to use SplitsBrowser 'offline', e.g. by allowing people to download a ZIP file including the data, which the users can then open on their computer. How do I do this?</a>
 * <a href="#i-run-a-copy-of-splitsbrowser-on-my-website--id-like-to-upgrade-to-the-latest-version--how-do-i-do-this">I run a copy of SplitsBrowser on my website.  I'd like to upgrade to the latest version.  How do I do this?</a>
-* <a href="#what-versions-of-d3js-can-i-run-splitsbrowser-with">What versions of D3.js are supported?</a>
+* <a href="#what-versions-of-d3js-can-i-use-splitsbrowser-with">What versions of D3.js can I use SplitsBrowser with?</a>
 * <a href="#what-options-are-there-to-splitsbrowserloadevent">What options are there to `SplitsBrowser.loadEvent`?</a>
 * <a href="#does-splitsbrowser-support-relay-events">Does SplitsBrowser support relay events?</a>
 
