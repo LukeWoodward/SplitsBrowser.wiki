@@ -13,7 +13,7 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#what-event-data-formats-are-supported-by-splitsbrowser">What event data formats are supported by SplitsBrowser?</a>
 * <a href="#id-like-to-use-splitsbrowser-offline-eg-by-allowing-people-to-download-a-zip-file-including-the-data-which-the-users-can-then-open-on-their-computer--how-do-i-do-this">I'd like to use SplitsBrowser 'offline', e.g. by allowing people to download a ZIP file including the data, which the users can then open on their computer. How do I do this?</a>
 * <a href="#i-run-a-copy-of-splitsbrowser-on-my-website--id-like-to-upgrade-to-the-latest-version--how-do-i-do-this">I run a copy of SplitsBrowser on my website.  I'd like to upgrade to the latest version.  How do I do this?</a>
-* <a href="#does-splitsbrowser-support-d3js-version-4">Does SplitsBrowser support D3.js version 4?</a>
+* <a href="#what-versions-of-d3js-can-i-run-splitsbrowser-with">What versions of D3.js are supported?</a>
 * <a href="#what-options-are-there-to-splitsbrowserloadevent">What options are there to `SplitsBrowser.loadEvent`?</a>
 * <a href="#does-splitsbrowser-support-relay-events">Does SplitsBrowser support relay events?</a>
 
@@ -274,12 +274,13 @@ If you are upgrading from a version before 3.4.4 to version 3.4.4 or later, plea
 
 Before you upgrade, you can take a look at the [file load test page](http://www.lack-of.org.uk/dev/splitsbrowser/splitsbrowser-file-load-test.html), which should have the latest version.
 
-### Does SplitsBrowser support D3.js version 4?
+### What versions of D3.js can I use SplitsBrowser with?
 
-Yes.  SplitsBrowser version 3.4.0 or later supports D3.js version 4.  SplitsBrowser version 3.4.0 or later won't work with D3 v3 or older.
+SplitsBrowser version 3.4.0 or later supports D3.js version 4 and 5.  SplitsBrowser version 3.4.0 or later won't work with D3 v3 or older.
 
-SplitsBrowser has also been tested with D3.js version 5.  D3 version 5 only introduces a few breaking changes, and none of them affect SplitsBrowser.
+SplitsBrowser does not presently work with D3.js v6.  Work is under way to support this, but note that D3.js v6 does not work with older browsers such as Internet Explorer, so if we are to adopt D3.js v6 we must also drop support for these browsers.
 
+For the time being please continue to use D3.js v5.
 
 ### What options are there to `SplitsBrowser.loadEvent`?
 
