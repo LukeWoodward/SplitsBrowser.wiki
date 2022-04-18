@@ -16,6 +16,7 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#what-versions-of-d3js-can-i-use-splitsbrowser-with">What versions of D3.js can I use SplitsBrowser with?</a>
 * <a href="#what-options-are-there-to-splitsbrowserloadevent">What options are there to `SplitsBrowser.loadEvent`?</a>
 * <a href="#does-splitsbrowser-support-relay-events">Does SplitsBrowser support relay events?</a>
+* <a href="#can-i-get-splitsbrowser-to-show-only-common-controls-in-relay-events">Can I get SplitsBrowser to show only common controls in relay events?</a>
 
 ### How do I use SplitsBrowser on my website?
 
@@ -300,6 +301,26 @@ SplitsBrowser allows multiple classes with different team sizes, e.g. you can ha
 There will be some limitation, however:
 * Only the IOF XML v2.0.3 and v3.0 formats support relay teams.
 * Relay teams must have at least two members.
-* Courses can be gaffled (different competitors punch different controls), but the numbers of controls on each leg must be the same across the class.
+* Courses can be gaffled (different competitors punch different controls), but either (a) the numbers of controls on each leg must be the same across the class, or (b) you must use common-controls mode (see the next question).
 * Because courses are expected to be gaffled, control codes are ignored and there is no check for competitors in the same class punching the same controls.  It is also not possible to identify runners who ran the same gaffles.
 * Within a team, competitors other than the last must be recorded as finishing at the same time as the next competitor starts.
+
+### Can I get SplitsBrowser to show only common controls in relay events?
+
+As of version 3.5.1, SplitsBrowser supports a common-controls mode for viewing relay-event results. To put SplitsBrowser in this mode, specify the option `relayMode: "commonControls"` in the line that initialises SplitsBrowser, for example:
+
+     SplitsBrowser.loadEvent("url/to/some/event/data", {relayMode: "commonControls"});
+
+In common-controls mode, SplitsBrowser will remove from each team member's results all times at controls apart from those that every runner on that leg visited.  In this mode, the restriction mentioned in the previous paragraph that each leg must have the same number of controls doesn't apply.  Note however that the same control cannot appear multiple times on a leg, and the common controls must be visited in the same order across all runners in each leg. 
+
+The resulting graph may not necessarily tell the real picture of the relay event. For example, suppose we have the following:
+* there are some common controls in the middle of a leg,
+* some runners run a shorter gaffle before the common controls and a longer gaffle afterwards,
+* some runners run a longer gaffle before the common controls and a shorter gaffle afterwards.
+
+The graphs will likely show the teams that have the shorter gaffle before the common controls as appearing to do better to the common controls than teams who have the longer gaffle first. Ultimately, however, there is unlikely to be a perfect way to visualise a relay event that shows a realistic picture of exactly how the race unfolded over time, as that information just isn't in the results files.
+
+This setting is controlled by an option because whether you use common-controls mode is likely to be a preference of the club or organisation hosting SplitsBrowser. Also, each of the two modes is capable of loading files that the other can't. I was first asked to support relay teams in SplitsBrowser by a pull request that I was unable to accept, but it seemed clear to me from this person's intentions that they were interested in viewing all legs of each runner.
+
+Common-controls mode has no effect on individual (i.e. non-relay) events.
+
