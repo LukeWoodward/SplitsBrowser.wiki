@@ -17,6 +17,7 @@ This page should hopefully answer questions that people who wish to host SplitsB
 * <a href="#what-options-are-there-to-splitsbrowserloadevent">What options are there to `SplitsBrowser.loadEvent`?</a>
 * <a href="#does-splitsbrowser-support-relay-events">Does SplitsBrowser support relay events?</a>
 * <a href="#can-i-get-splitsbrowser-to-show-only-common-controls-in-relay-events">Can I get SplitsBrowser to show only common controls in relay events?</a>
+* <a href="#can-i-get-splitsbrowser-to-permit-zero-second-splits-eg-for-timed-out-road-crossings">Can I get SplitsBrowser to permit zero-second splits (e.g. for timed-out road crossings)?</a>
 
 ### How do I use SplitsBrowser on my website?
 
@@ -226,9 +227,9 @@ SplitsBrowser supports the following data formats:
 * 'SplitsBrowser' CSV format, with the addition that start times can include seconds,
 * OE CSV format, with fields separated by semicolon, comma, tab or backslash, with 44, 46 or 60 columns before the control data begins,
 * Some HTML file formats:
- * OE2003 (preformatted HTML),
- * OEvent (tabular, with all result data in one table),
- * OE2010 (3 tables per class, intermixed A and B class variations *not* supported, however),
+  * OE2003 (preformatted HTML),
+  * OEvent (tabular, with all result data in one table),
+  * OE2010 (3 tables per class, intermixed A and B class variations *not* supported, however),
 * A 'triple-column' CSV format, identified by there being three columns per control (Control, Time, Points),
 * IOF v2.0.3 or v3.0 XML formats (`complete` status only).
 
@@ -285,12 +286,14 @@ For the time being please continue to use D3.js v5.
 
 ### What options are there to `SplitsBrowser.loadEvent`?
 
-There are only two options supported by `SplitsBrowser.loadEvent`:
+`SplitsBrowser.loadEvent` accepts the following options:
 
 * `topBar`: [the element, or element ID, of a top bar to use](#i-have-a-div-that-runs-across-the-top-of-my-page--can-splitsbrowser-adjust-its-height-so-that-it-uses-all-of-the-space-in-the-window-below-this-top-bar).
 * `defaultLanguage`: [the default language to select](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators#is-it-possible-for-splitsbrowser-to-detect-what-language-the-users-browser-is-in).
+* `relayMode`: when viewing a relay event, [whether to view all controls for all legs or just controls common to all legs](https://github.com/LukeWoodward/SplitsBrowser/wiki/FAQ-for-administrators#can-i-get-splitsbrowser-to-show-only-common-controls-in-relay-events).
+* `permitZeroSplits`: whether to support zero-second splits (e.g. [for timed-out road crossings where the time taken to cross the road, up to a certain limit, is removed](#can-i-get-splitsbrowser-to-permit-zero-second-splits-eg-for-timed-out-road-crossings)).
 
-`SplitsBrowser.readEvent` takes the same two options.
+`SplitsBrowser.readEvent` takes the same options.
 
 ### Does SplitsBrowser support relay events?
 
@@ -324,3 +327,10 @@ This setting is controlled by an option because whether you use common-controls 
 
 Common-controls mode has no effect on individual (i.e. non-relay) events.
 
+### Can I get SplitsBrowser to permit zero-second splits (e.g. for timed-out road crossings)?
+
+You can indeed, this is done by specifying the option `permitZeroSplits: true` in the line that initialises SplitsBrowser:
+
+     SplitsBrowser.loadEvent("url/to/some/event/data", {permitZeroSplits: true});
+
+If this option is not specified, zero-second splits are regarded as dubious (in reality nobody can move from one control to another instantaneously) and SplitsBrowser will attempt to remove them from the graphs.
